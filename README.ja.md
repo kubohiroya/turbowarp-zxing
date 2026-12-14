@@ -39,13 +39,13 @@ TurboWarp ZXingは、共有カメラフレームからQRコードを読み取る
 Camera Sourceを先に読み込み、その後にZXingを読み込みます。
 
 ```text
-https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.11.4/dist/zxing.js
+https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.0/dist/zxing.js
 ```
 
 npm hostでは次を使います。
 
 ```bash
-pnpm add @kubohiroya/turbowarp-zxing@0.11.4
+pnpm add @kubohiroya/turbowarp-zxing@0.12.0
 ```
 
 ## Quick start
