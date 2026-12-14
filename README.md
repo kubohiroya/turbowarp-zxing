@@ -113,6 +113,9 @@ const textOrNull = await zxing.scanFrame(frameSource);
   `bytes` are that symbol's share; join the `bytes` of all symbols in `index` order, and check that
   they share `count` and `parity`. `@kubohiroya/qrcode-structured-append` does both.
 - `scanFrame(frameSource)` returns a promise of the text, or `null`.
+- `waitForQrText({ cameraId, signal, intervalMilliseconds })` polls the camera every `intervalMilliseconds`
+  (default `150`, minimum `50`). `signal` is an `AbortSignal`: aborting it rejects with an `AbortError`
+  and releases the camera lease. A blank `cameraId` means `default`.
 
 ## Compatibility
 

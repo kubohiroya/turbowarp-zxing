@@ -74,6 +74,7 @@ const textOrNull = await zxing.scanFrame(frameSource);
 
 - `readFrame(frameSource)`は1フレームを復号します。連結QRのシンボルなら、`text`と`bytes`はそのシンボルの分だけです。全シンボルの`bytes`を`index`の順に結合し、`count`と`parity`が揃っていることを確かめてください。`@kubohiroya/qrcode-structured-append`がその両方を行います。
 - `scanFrame(frameSource)`は、文字列（または`null`）のPromiseを返します。
+- `waitForQrText({ cameraId, signal, intervalMilliseconds })`は、`intervalMilliseconds`ごとにカメラのフレームを調べます（既定`150`、最小`50`）。`signal`は`AbortSignal`で、中断すると`AbortError`で拒否され、カメラのleaseも解放されます。`cameraId`が空なら`default`です。
 
 `waitForQrText()`はCamera Sourceのleaseを取得し、最初に復号できたQR文字列を返したあとleaseを解放します。`cameraId`を指定すると、Camera Source側で割り当てた下向きカメラなどを選べます。
 
