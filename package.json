@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-zxing",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "author": {
     "name": "Hiroya Kubo",
     "email": "hiroya@cuc.ac.jp",
@@ -86,7 +86,7 @@
     "camera"
   ],
   "dependencies": {
-    "zxing-wasm": "3.1.8"
+    "zxing-wasm": "3.1.9"
   },
   "turbowarpExtension": {
     "resourceDeclaration": {
