@@ -19,7 +19,7 @@ select a dedicated named camera such as a downward-facing `qr` camera.
 
 ## Minimal sample
 
-[TurboWarp Editor](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-zxing%2Fsamples%2Fread-one-qr.sb3) · [SB3](https://kubohiroya.github.io/turbowarp-zxing/samples/read-one-qr.sb3) · [Instructions, requirements and verification limits](samples/README.md)
+[TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-zxing%2Fsamples%2Fread-one-qr.sb3) · [SB3](https://kubohiroya.github.io/turbowarp-zxing/samples/read-one-qr.sb3) · [Instructions, requirements and verification limits](samples/README.md)
 
 The green flag only displays status. Click **Start** to request camera permission; **Stop** releases the camera. A camera, HTTPS and permission are required. Physical capture, recognition and calibration success are unverified. Automated checks are silent and cover initial state and stopping.
 
