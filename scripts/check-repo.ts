@@ -115,7 +115,7 @@ if (policy.profile !== "capability-extension") {
 if (policy.packageName !== manifest.name) {
   throw new Error("repo-policy.json packageName must match package.json name.");
 }
-if (manifest.version !== "0.12.0") {
+if (manifest.version !== "0.12.1") {
   throw new Error("package.json version must be 0.11.4.");
 }
 if (manifest.license !== policy.license) {
