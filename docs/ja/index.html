@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://kubohiroya.github.io/turbowarp-zxing/">
   <link rel="alternate" hreflang="ja" href="https://kubohiroya.github.io/turbowarp-zxing/ja/">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/package-overview.css">
 </head>
 <body>
   <header class="topbar"><div class="topbar-inner">
@@ -16,10 +17,24 @@
     <nav class="nav" aria-label="Sections"><a href="#blocks">ブロック</a><a href="#api">API</a><a href="#setup">準備</a></nav>
   </div></header>
   <main>
+    <section class="package-overview" data-package-overview aria-labelledby="overview-purpose">
+      <div class="overview-panel">
+        <p class="overview-name">ZXing</p>
+        <h1 class="overview-purpose" id="overview-purpose">カメラでQRコードを読む</h1>
+        <div class="overview-example" role="img" aria-label="カメラに映ったQRコードからHELLOを読み取る。">
+          <img class="overview-qr" width="116" height="116" src="../assets/hello-qr.svg" alt="">
+          <span aria-hidden="true">→</span>
+          <span class="overview-value overview-result">HELLO</span>
+        </div>
+      </div>
+    </section>
     <section class="hero">
-      <div><p class="eyebrow">TurboWarp QR input</p><h1>名前付きカメラからQRを読む。</h1>
-      <p class="lede">TurboWarp ZXingはCamera Sourceのフレームを利用してQRコード文字列を復号します。TurboWarp TMが別カメラを使っている間に、`qr`のような下向き専用カメラを指定できます。</p></div>
+      <div><p class="lede">TurboWarp ZXingはCamera Sourceのフレームを利用してQRコード文字列を復号します。TurboWarp TMが別カメラを使っている間に、`qr`のような下向き専用カメラを指定できます。</p></div>
       <div class="panel"><span class="block">wait for QR code on camera qr</span><span class="block">last QR text</span></div>
+    </section>
+    <section id="runnable-sample">
+      <h2>サンプルで試す</h2>
+      <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-zxing%2Fsamples%2Fread-one-qr.sb3">エディターでQRコードを読み取る</a> · <a href="https://kubohiroya.github.io/turbowarp-zxing/samples/read-one-qr.sb3">作品をダウンロード (.sb3)</a></p>
     </section>
     <section class="section" id="blocks"><h2>ブロック</h2><div class="grid">
       <article class="card"><h3>wait for QR code set runtime var</h3><p>指定カメラでQRコードが見つかるまで待ち、復号した文字列を保存します。</p></article>
@@ -37,6 +52,6 @@ const textOrNull = await zxing.scanFrame(frameSource);</code></pre>
 <!-- The shared TurboWarp Plus header. It inserts itself at the top of the
      page in a shadow root, so it cannot disturb the styles below. -->
 <script type="module"
-        src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+        src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
 </body>
 </html>
