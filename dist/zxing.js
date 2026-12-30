@@ -3,6 +3,9 @@
 // Description: Read QR codes, including Structured Append sequences, from a shared TurboWarp camera source. Decodes with zxing-cpp.
 // By: Hiroya Kubo
 // License: MPL-2.0
+// Version: 0.12.2
+// Package: @kubohiroya/turbowarp-zxing
+// Repository: https://github.com/kubohiroya/turbowarp-zxing
 
 (function (Scratch) {
   'use strict';
