@@ -130,8 +130,9 @@ if (manifest.engines?.node !== policy.node) {
 if (extensionManifest.id !== policy.extensionId) {
   throw new Error("dist/extension-manifest.json has an unexpected extension ID.");
 }
-if (manifest.peerDependencies?.["@kubohiroya/turbowarp-camera-source"] !== "^0.26.2") {
-  throw new Error("Camera Source peer must use the caret range ^0.24.0.");
+const cameraSourceRange = "^0.26.2 || ^0.27.0";
+if (manifest.peerDependencies?.["@kubohiroya/turbowarp-camera-source"] !== cameraSourceRange) {
+  throw new Error(`Camera Source peer must use ${cameraSourceRange}.`);
 }
 
 for (const requiredFile of [
