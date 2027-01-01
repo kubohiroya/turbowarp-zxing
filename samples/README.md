@@ -4,7 +4,7 @@
 
 ## このデモ / This sample
 
-Camera Source 0.21.0と公式Temporary Variables (`lmsTempVars2`) を読み込みます。Start後、`waitForQrTextSetRuntimeVar`で読み取った内容をruntime変数`sampleQrText`へ保存し、`lastQrTextReporter`から`QR text`へ表示します。読み取り成功時はカメラを解放します。
+Camera Source 0.27.1と公式Temporary Variables (`lmsTempVars2`) を読み込みます。Start後、`waitForQrTextSetRuntimeVar`で読み取った内容をruntime変数`sampleQrText`へ保存し、`lastQrTextReporter`から`QR text`へ表示します。読み取り成功時はカメラを解放します。
 
 - [印刷用QR SVG](read-one-qr/hello-qr.svg) は固定文字列 **`Hello TurboWarp QR`** を符号化した自作素材です（qrcode 1.5.4、M、quiet zone 4）。URL遷移などの外部サービスはありません。紙に印刷するか別画面に表示し、カメラへ見せてください。
 - 未読の初期値は空文字です。成功値の固定代入はしていません。実カメラでの復号とruntime変数保存は未検証です。
