@@ -38,6 +38,7 @@ The green flag only displays status. Click **Start** to request camera permissio
 - `@kubohiroya/turbowarp-camera-source` loaded before ZXing.
 - Browser camera permission through Camera Source.
 - Temporary Variables (`lmsTempVars2`) when using runtime-variable blocks.
+- Frames are decoded in a Web Worker, which starts with the extension, so that scanning does not hold up the stage. Where the browser or the page does not allow one, they are decoded on the main thread as before.
 - Camera frames stay in the browser. ZXing does not upload frames.
 
 ## Installation
@@ -45,13 +46,13 @@ The green flag only displays status. Click **Start** to request camera permissio
 Load Camera Source first, then load ZXing:
 
 ```text
-https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.3/dist/zxing.js
+https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.4/dist/zxing.js
 ```
 
 For npm hosts:
 
 ```bash
-pnpm add @kubohiroya/turbowarp-zxing@0.12.3
+pnpm add @kubohiroya/turbowarp-zxing@0.12.4
 ```
 
 ## Quick Start
