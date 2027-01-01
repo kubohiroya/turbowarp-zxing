@@ -31,3 +31,8 @@ declare module '*.wasm?inline' {
   const dataUri: string;
   export default dataUri;
 }
+
+declare module '*?worker&inline' {
+  const InlineWorker: new () => Worker;
+  export default InlineWorker;
+}

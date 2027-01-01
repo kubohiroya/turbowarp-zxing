@@ -32,6 +32,7 @@ TurboWarp ZXingは、共有カメラフレームからQRコードを読み取る
 - ZXingより先に読み込まれた`@kubohiroya/turbowarp-camera-source`
 - Camera Source経由のブラウザカメラ許可
 - runtime variableブロックを使う場合はTemporary Variables (`lmsTempVars2`)
+- 読み取りは、拡張と同時に起動するWeb Workerで行い、走査中もステージの動きを妨げません。ブラウザーやページがWorkerを許さない場合は、これまでどおりメインスレッドで読み取ります。
 - ZXingはカメラフレームをアップロードしません。
 
 ## インストール
@@ -39,13 +40,13 @@ TurboWarp ZXingは、共有カメラフレームからQRコードを読み取る
 Camera Sourceを先に読み込み、その後にZXingを読み込みます。
 
 ```text
-https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.3/dist/zxing.js
+https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.4/dist/zxing.js
 ```
 
 npm hostでは次を使います。
 
 ```bash
-pnpm add @kubohiroya/turbowarp-zxing@0.12.3
+pnpm add @kubohiroya/turbowarp-zxing@0.12.4
 ```
 
 ## Quick start

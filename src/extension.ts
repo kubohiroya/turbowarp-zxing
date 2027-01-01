@@ -5,6 +5,7 @@ import {
 } from '@kubohiroya/turbowarp-camera-source/runtime';
 import {extensionConfig} from './config';
 import {readQrCode, type QrRead} from './decoder';
+import {WorkerDecoder} from './worker-decoder';
 import definitions from './block-definitions.json';
 
 type BlockTypeName = 'COMMAND' | 'REPORTER';
@@ -58,9 +59,11 @@ export class ZxingExtension implements TurboWarpExtension {
   private lastQrText = '';
   /** One canvas for every frame: allocating one per frame is most of the cost of a fast scan loop. */
   private canvas: HTMLCanvasElement | undefined;
+  private readonly worker = new WorkerDecoder();
 
   public constructor() {
     Scratch.vm.runtime.ext_kubohiroyazxing = this;
+    this.worker.prepare();
   }
 
   public getInfo(): Record<string, unknown> {
@@ -151,8 +154,18 @@ export class ZxingExtension implements TurboWarpExtension {
    * Structured Append message if it is part of one. Nothing when the frame holds no readable code.
    */
   public async readFrame(frame: CameraFrameSource): Promise<QrRead | null> {
-    const image = this.pixels(frame);
-    return image === null ? null : await readQrCode(image);
+    const width = Math.max(0, Math.floor(frame.width));
+    const height = Math.max(0, Math.floor(frame.height));
+    if (width === 0 || height === 0) return null;
+    if (this.worker.available) {
+      try {
+        return await this.worker.read(frame.element, width, height);
+      } catch {
+        // Read here instead, as is every later frame if the worker cannot be used at all.
+      }
+    }
+    const image = this.pixels(frame, width, height);
+    return await readQrCode(image);
   }
 
   /** The text of the first QR code in a camera frame, or nothing. */
@@ -167,10 +180,7 @@ export class ZxingExtension implements TurboWarpExtension {
    * pixels, so there is nothing here to undo: a QR code reads the same whichever way the preview
    * faces, and mirroring the frame to match it would hand the decoder a reflected image.
    */
-  private pixels(frame: CameraFrameSource): ImageData | null {
-    const width = Math.max(0, Math.floor(frame.width));
-    const height = Math.max(0, Math.floor(frame.height));
-    if (width === 0 || height === 0) return null;
+  private pixels(frame: CameraFrameSource, width: number, height: number): ImageData {
     this.canvas ??= document.createElement('canvas');
     if (this.canvas.width !== width) this.canvas.width = width;
     if (this.canvas.height !== height) this.canvas.height = height;
