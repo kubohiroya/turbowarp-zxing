@@ -115,8 +115,8 @@ if (policy.profile !== "capability-extension") {
 if (policy.packageName !== manifest.name) {
   throw new Error("repo-policy.json packageName must match package.json name.");
 }
-if (manifest.version !== "0.12.4") {
-  throw new Error("package.json version must be 0.12.4.");
+if (manifest.version !== "0.12.5") {
+  throw new Error("package.json version must be 0.12.5.");
 }
 if (manifest.license !== policy.license) {
   throw new Error("package.json license must match repo-policy.json.");
@@ -130,7 +130,7 @@ if (manifest.engines?.node !== policy.node) {
 if (extensionManifest.id !== policy.extensionId) {
   throw new Error("dist/extension-manifest.json has an unexpected extension ID.");
 }
-const cameraSourceRange = "^0.26.2 || ^0.27.0";
+const cameraSourceRange = "^0.26.2 || ^0.27.0 || ^0.28.0";
 if (manifest.peerDependencies?.["@kubohiroya/turbowarp-camera-source"] !== cameraSourceRange) {
   throw new Error(`Camera Source peer must use ${cameraSourceRange}.`);
 }
@@ -166,7 +166,7 @@ requireText(englishPage, "TurboWarp TM", "docs/index.html");
 requireText(japanesePage, "TurboWarp TM", "docs/ja/index.html");
 
 const cdnUrl =
-  "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.4/dist/zxing.js";
+  "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.5/dist/zxing.js";
 requireText(readme, cdnUrl, "README.md");
 requireText(japaneseReadme, cdnUrl, "README.ja.md");
 
