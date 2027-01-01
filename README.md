@@ -178,7 +178,7 @@ The generated JavaScript is a single, non-minified TurboWarp extension file with
 - `src/index.ts`: extension registration entry point
 - `src/globals.d.ts`: Scratch API declarations used by the project
 - the manifest generator and its JSON Schema come from [`@kubohiroya/turbowarp-extension-manifest`](https://github.com/kubohiroya/turbowarp-extension-manifest)
-- `scripts/generate-readme.ts`: updates the generated README block section
+- `pnpm run docs`: updates the generated README block section
 - `tests/`: unit tests
 - `vite.config.ts`: TurboWarp-compatible Vite build configuration
 - `dist/`: tracked TurboWarp JavaScript and extension API manifest
