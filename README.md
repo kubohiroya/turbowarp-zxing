@@ -46,13 +46,13 @@ The green flag only displays status. Click **Start** to request camera permissio
 Load Camera Source first, then load ZXing:
 
 ```text
-https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.4/dist/zxing.js
+https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.5/dist/zxing.js
 ```
 
 For npm hosts:
 
 ```bash
-pnpm add @kubohiroya/turbowarp-zxing@0.12.4
+pnpm add @kubohiroya/turbowarp-zxing@0.12.5
 ```
 
 ## Quick Start
