@@ -1,14 +1,27 @@
 {
-  "profile": "capability-extension",
-  "packageName": "@kubohiroya/turbowarp-zxing",
-  "extensionId": "kubohiroyazxing",
-  "standaloneBundle": "dist/zxing.js",
-  "manifest": "dist/extension-manifest.json",
-  "readmes": {
-    "english": "README.md",
-    "japanese": "README.ja.md"
+  "schemaVersion": 1,
+  "productName": "TurboWarp ZXing",
+  "packageType": "extension",
+  "author": {
+    "name": "Hiroya Kubo",
+    "email": "hiroya@cuc.ac.jp",
+    "url": "https://github.com/kubohiroya"
   },
-  "license": "MPL-2.0",
-  "node": ">=24",
-  "packageManager": "pnpm@12.31.0"
+  "repository": "kubohiroya/turbowarp-zxing",
+  "licensePolicy": "mpl-2.0",
+  "readmeLanguages": ["en", "ja"],
+  "canonicalReadme": "README.md",
+  "localizedReadmes": {
+    "ja": "README.ja.md"
+  },
+  "extensionId": "kubohiroyazxing",
+  "node": {
+    "minimum": "24"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "requiredFiles": ["README.md", "README.ja.md", "LICENSE"],
+  "migrationChecklist": [
+    "Keep the extension ID and the block opcodes that saved projects use.",
+    "Run pnpm run check before publishing generated artifacts."
+  ]
 }
