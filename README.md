@@ -32,7 +32,7 @@ The green flag only displays status. Click **Start** to request camera permissio
 - Reads QR Code Structured Append (ISO/IEC 18004) symbols: `readFrame()` returns each symbol's
   position, count and parity with its bytes, so a caller can join a message split across several codes.
 
-## Requirements and Safety
+## Requirements and safety
 
 - TurboWarp custom extensions loaded with **Run extension without sandbox**.
 - `@kubohiroya/turbowarp-camera-source` loaded before ZXing.
@@ -64,7 +64,7 @@ wait for QR code on camera [qr] set runtime var [qrText] to text
 last QR text
 ```
 
-## Block Reference
+## Block reference
 
 <!-- BEGIN GENERATED BLOCKS -->
 

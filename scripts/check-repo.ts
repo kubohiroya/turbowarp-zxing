@@ -1,36 +1,17 @@
+// What only this extension needs. `turbowarp-extension-tools repo check` runs first and checks
+// what the whole family shares.
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 interface RepoPolicy {
-  profile: string;
-  packageName: string;
   extensionId: string;
-  standaloneBundle: string;
-  manifest: string;
-  readmes: {
-    english: string;
-    japanese: string;
-  };
-  license: string;
-  node: string;
-  packageManager: string;
 }
 
 interface PackageMetadata {
   name: string;
   version: string;
-  description?: string;
-  author?: string;
-  license?: string;
-  homepage?: string;
-  packageManager?: string;
-  engines?: {node?: string};
-  repository?: {url?: string};
-  bugs?: {url?: string};
-  files?: string[];
-  scripts?: Record<string, string>;
   peerDependencies?: Record<string, string>;
 }
 
@@ -109,23 +90,8 @@ const [
   readText("LICENSE"),
 ]);
 
-if (policy.profile !== "capability-extension") {
-  throw new Error("repo-policy.json has an unexpected profile.");
-}
-if (policy.packageName !== manifest.name) {
-  throw new Error("repo-policy.json packageName must match package.json name.");
-}
-if (manifest.version !== "0.12.5") {
-  throw new Error("package.json version must be 0.12.5.");
-}
-if (manifest.license !== policy.license) {
-  throw new Error("package.json license must match repo-policy.json.");
-}
-if (manifest.packageManager !== policy.packageManager) {
-  throw new Error("package.json packageManager must match repo-policy.json.");
-}
-if (manifest.engines?.node !== policy.node) {
-  throw new Error("package.json engines.node must match repo-policy.json.");
+if (manifest.name !== "@kubohiroya/turbowarp-zxing") {
+  throw new Error("package.json has an unexpected name.");
 }
 if (extensionManifest.id !== policy.extensionId) {
   throw new Error("dist/extension-manifest.json has an unexpected extension ID.");
@@ -135,21 +101,7 @@ if (manifest.peerDependencies?.["@kubohiroya/turbowarp-camera-source"] !== camer
   throw new Error(`Camera Source peer must use ${cameraSourceRange}.`);
 }
 
-for (const requiredFile of [
-  "dist/",
-  "README.md",
-  "README.ja.md",
-  "LICENSE",
-]) {
-  if (!manifest.files?.includes(requiredFile)) {
-    throw new Error(`package.json files must include ${requiredFile}.`);
-  }
-}
-
-requireText(license, "Mozilla Public License Version 2.0", "LICENSE");
 requireText(license, "9. Miscellaneous", "LICENSE");
-requireText(readme, "# TurboWarp ZXing", "README.md");
-requireText(japaneseReadme, "# TurboWarp ZXing", "README.ja.md");
 requireText(englishPage, "TurboWarp ZXing", "docs/index.html");
 requireText(japanesePage, "TurboWarp ZXing", "docs/ja/index.html");
 requireText(readme, "English | [日本語](README.ja.md)", "README.md");
@@ -165,8 +117,7 @@ requireText(japaneseReadme, "TurboWarp TM", "README.ja.md");
 requireText(englishPage, "TurboWarp TM", "docs/index.html");
 requireText(japanesePage, "TurboWarp TM", "docs/ja/index.html");
 
-const cdnUrl =
-  "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-zxing@0.12.5/dist/zxing.js";
+const cdnUrl = `https://cdn.jsdelivr.net/npm/${manifest.name}@${manifest.version}/dist/zxing.js`;
 requireText(readme, cdnUrl, "README.md");
 requireText(japaneseReadme, cdnUrl, "README.ja.md");
 
